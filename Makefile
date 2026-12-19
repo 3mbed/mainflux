@@ -13,7 +13,7 @@ DOCKERS_DEV = $(addprefix docker_dev_,$(GENERIC_SERVICES))
 CGO_ENABLED ?= 0
 GOOS ?= linux
 GOARCH ?= $(shell go env GOARCH)
-VERSION ?= $(shell git describe --abbrev=0 --tags)
+VERSION ?= $(shell sed -n 's/^MF_RELEASE_TAG=//p' docker/.env | head -n 1)
 COMMIT ?= $(shell git rev-parse HEAD)
 TIME ?= $(shell date +%F_%T)
 

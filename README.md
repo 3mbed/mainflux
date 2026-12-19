@@ -62,17 +62,18 @@ git clone https://github.com/MainfluxLabs/mainflux.git
 cd mainflux
 ```
 
-Run with Docker Compose:
+Build the service images locally using Make, then start the project with Docker Compose:
 
 ```bash
-docker compose -f docker/docker-compose.yml up -d
-```
-
-Or build and run from source:
-
-```bash
+make dockers
 make run
 ```
+
+`make dockers` tags the images with the `MF_RELEASE_TAG` value from `docker/.env`, which is also used by Compose. To build just one service image, use its `docker_<service>` target, for example `make docker_users`. The UI image is not built by this repository's Makefile; Compose will pull it if it is not already available locally.
+
+Open the UI at [http://localhost](http://localhost) so requests go through Nginx. Port `3000` serves the UI container directly and bypasses Nginx's API routes.
+
+Stop the project with `make down`.
 
 ## Usage
 
